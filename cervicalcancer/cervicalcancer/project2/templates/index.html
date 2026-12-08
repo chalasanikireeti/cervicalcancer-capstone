@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cervical Cancer AI Diagnosis</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-dna"></i>
+                <span>OncoTime AI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-microscope"></i> Diagnosis</li>
+                
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Deep Learning Cervical Diagnosis</h1>
+                <p>Temporal Analysis of Colposcopic Sequences</p>
+            </header>
+
+            <div class="workspace-grid">
+                <!-- Left Section: Inputs -->
+                <section class="control-panel">
+                    <div class="patient-meta">
+                        <div class="meta-input">
+                            <label><i class="fa-solid fa-id-card"></i> Patient Age</label>
+                            <input type="number" id="patient-age" placeholder="e.g. 35">
+                        </div>
+                        <div class="meta-input">
+                            <label><i class="fa-solid fa-virus"></i> HPV Status</label>
+                            <select id="hpv-status">
+                                <option value="unknown">Unknown</option>
+                                <option value="positive">Positive (+)</option>
+                                <option value="negative">Negative (-)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="upload-section" id="upload-area">
+                        <div class="upload-box" id="upload-box-trigger">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <h3>Sequence Upload</h3>
+                            <p>Drop 10–30 images here</p>
+                            <input type="file" id="file-input" multiple hidden>
+                        </div>
+                        <div class="file-list" id="file-list"></div>
+                    </div>
+
+                    <button class="analyze-btn" id="analyze-btn" disabled>
+                        <i class="fa-solid fa-bolt"></i> Start 6-Step Analysis
+                    </button>
+                </section>
+
+                <!-- Right Section: Visualization & Results -->
+                <section class="view-panel">
+                    <!-- Placeholder/Instructions when no results -->
+                    <div id="results-placeholder" class="placeholder-view">
+                        <div class="scanner-icon">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3>Awaiting Data</h3>
+                        <p>Upload a colposcopic sequence (10-30 images) to begin Step-by-Step temporal analysis.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loader-container hidden" id="loader">
+                        <div class="scanner"></div>
+                        <p>Initialing Neural Network...</p>
+                        <div class="progress-bar">
+                            <div class="fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="results-container hidden" id="results">
+                        <div class="metrics-grid">
+                            <div class="metric-card stage-card">
+                                <span class="label">Diagnosis</span>
+                                <h2 id="res-stage">--</h2>
+                            </div>
+                            <div class="metric-card risk-card">
+                                <span class="label">Risk</span>
+                                <h2 id="res-risk">--</h2>
+                            </div>
+                            <div class="metric-card conf-card">
+                                <span class="label">Accuracy.</span>
+                                <h2 id="res-conf">--</h2>
+                            </div>
+                        </div>
+
+                        <div class="visual-analysis">
+                            <div class="heatmap-box">
+                                <h3><i class="fa-solid fa-crosshairs"></i> Lesion Localization</h3>
+                                <img id="res-heatmap" src="" alt="Heatmap Analysis">
+                            </div>
+                            <div class="explanation-box">
+                                <h3><i class="fa-solid fa-clipboard-check"></i> Step 4: Temporal Observation</h3>
+                                <p id="res-note">Wait...</p>
+                                <div class="step-badge-container" id="step-badges">
+                                    <!-- Badges will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
